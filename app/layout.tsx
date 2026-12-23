@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
+import { Archivo } from 'next/font/google'
 import './globals.css'
-import CustomCursor from '@/components/CustomCursor'
 import MetaPixel from '@/components/MetaPixel'
 import CalendlyTracker from '@/components/CalendlyTracker'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
@@ -29,6 +29,11 @@ const oohBaby = localFont({
   variable: '--font-ooh-baby',
 })
 
+const display = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-display' })
+
+// Only the live site reports visits: previews and local runs would pollute the ad pixel.
+const live = process.env.VERCEL_ENV === 'production'
+
 export const metadata: Metadata = {
   title: 'Jerelle.co | Commercial Photo & Video | Southern Alberta',
   description: 'Real marketing for real business. Commercial photography and video production that actually drives results.',
@@ -40,13 +45,9 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${sofiaPro.variable} ${oohBaby.variable}`}>
+    <html lang="en" className={`${sofiaPro.variable} ${oohBaby.variable} ${display.variable}`}>
       <body className={sofiaPro.className}>
-        <GoogleAnalytics />
-        <MicrosoftClarity />
-        <MetaPixel />
-        <CalendlyTracker />
-        <CustomCursor />
+        {live && <><GoogleAnalytics /><MicrosoftClarity /><MetaPixel /><CalendlyTracker /></>}
         <AnalyticsProvider>
           {children}
         </AnalyticsProvider>

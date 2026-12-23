@@ -51,21 +51,6 @@ body {
   text-shadow: 0 2px 20px rgba(0, 0, 0, 0.8);
 }
 
-/* @media (min-width: 1024px) {
-  * {
-    cursor: none !important;
-  }
-}
-*/
-
-* {
-  cursor: default !important;
-}
-
-a, button, [role="button"], [data-magnetic="true"] {
-  cursor: pointer !important;
-}
-
 /* Hide Calendly scrollbar */
 .calendly-inline-widget {
   overflow: hidden !important;

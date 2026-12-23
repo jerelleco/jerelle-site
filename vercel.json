@@ -1,4 +1,8 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/stachy", "destination": "https://stachy.jerelle.co/stachy" },
+    { "source": "/stachy/:path*", "destination": "https://stachy.jerelle.co/stachy/:path*" }
+  ]
 }
