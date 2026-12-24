@@ -27,6 +27,7 @@ export const wall: Project[][] = [
   ],
   [
     { name: 'AirTech Heating & Air Conditioning', kind: '"Feel the Love" commercial', video: 'airtech', ratio: 16 / 9 },
+    { name: 'Game Con Canada', kind: 'Event photos', image: 'game-con-canada', ratio: 2 },
   ],
 ]
 
