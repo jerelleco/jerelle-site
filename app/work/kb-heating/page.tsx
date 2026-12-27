@@ -1,21 +1,15 @@
-import type { Metadata } from 'next'
 import '../../site.css'
 import Clip from '@/components/Clip'
 import Film from '@/components/Film'
 import Foot from '@/components/Foot'
 import Mustache from '@/components/Mustache'
 import Top, { BOOK } from '@/components/Top'
+import { meta } from '@/lib/meta'
 
 const title = 'KB Heating & Air Conditioning: a Disney+ commercial | Jerelle.co'
 const description = 'KB came to us for a Disney+ commercial. See the ideas we worked through together, the storyboard they approved and the finished film.'
 
-export const metadata: Metadata = {
-  metadataBase: new URL('https://www.jerelle.co'),
-  title,
-  description,
-  alternates: { canonical: '/work/kb-heating' },
-  openGraph: { title, description, url: '/work/kb-heating', images: [{ url: '/work/kb/share.jpg', width: 1200, height: 630 }] },
-}
+export const metadata = meta('/work/kb-heating', title, description, '/work/kb/share.jpg')
 
 // Titles and opening lines from the pitch KB was sent, May 2026.
 const ideas = [

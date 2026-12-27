@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import { Archivo } from 'next/font/google'
 import './globals.css'
+import { SITE } from '@/lib/meta'
 import MetaPixel from '@/components/MetaPixel'
 import CalendlyTracker from '@/components/CalendlyTracker'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
@@ -35,8 +36,9 @@ const display = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-
 const live = process.env.VERCEL_ENV === 'production'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
   title: 'Jerelle.co | Commercial Photo & Video | Southern Alberta',
-  description: 'Real marketing for real business. Commercial photography and video production that actually drives results.',
+  description: 'Real marketing for real business. Video production and photography in Lethbridge, Alberta.',
 }
 
 export default function RootLayout({
