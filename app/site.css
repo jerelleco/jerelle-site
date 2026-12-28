@@ -131,6 +131,7 @@
 .work.one{display:grid;grid-template-columns:1fr minmax(0,460px);gap:28px}
 .work.one .tile{flex-grow:1}
 @media (max-width:699px){
+ .hero-words p{padding-right:104px}
  .stories li,.scene{grid-template-columns:1fr}
  .ideas ul{grid-template-columns:1fr}
  .lead{height:56.25vw;min-height:300px}
