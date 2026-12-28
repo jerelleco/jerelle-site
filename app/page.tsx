@@ -3,11 +3,12 @@ import './site.css'
 import HeroFilm from '@/components/HeroFilm'
 import Clip from '@/components/Clip'
 import People from '@/components/People'
-import Top from '@/components/Top'
+import Top, { BOOK } from '@/components/Top'
 import Wall from '@/components/Wall'
 import Ways from '@/components/Ways'
 import Foot from '@/components/Foot'
 import Mustache from '@/components/Mustache'
+import { problems } from '@/content/problems'
 import { wall } from '@/content/projects'
 import { pageFor } from '@/content/pages'
 import { meta, SITE } from '@/lib/meta'
@@ -44,18 +45,30 @@ export default function Home() {
         <section className="hero">
           <HeroFilm />
           <div className="hero-words">
-            <h1><span>Your story </span><span>brings them in.</span></h1>
-            <p>We’re Jeremy and Danielle. We make video and photos for southern Alberta businesses that need customers or good staff.</p>
+            <h1><span>You’ve got a story </span><span>worth telling.</span></h1>
+            <p>Can’t find good people? Losing work to the other guy? We’re Jeremy and Danielle. We find the story and film it.</p>
           </div>
         </section>
 
-        <section className="stories">
-          <h2>A good story solves more than you’d think.</h2>
-          <ul>
-            <li><h3>You need to hire</h3><p>Say someone on your crew used to work at a place they hated. They were good at it and kept getting held back. Then they found you. You paid to move them here, they’ve grown ever since, and their family is better off for it. Tell that story and the next person like them wants to work for you.</p></li>
-            <li><h3>You need customers</h3><p>How did you start? What do you stand for? Who are you there to help? The right person hears that and thinks, that’s who I want to call.</p></li>
-            <li><h3>You need people talking</h3><p>Someone else hears it and doesn’t need you at all. But they know somebody who does, and they send them your way.</p></li>
-          </ul>
+        <section className="stories" id="problems">
+          <h2>Which one sounds like you?</h2>
+          {problems.map((p, i) => (
+            <details key={p.id} id={p.id} open={i === 0}>
+              <summary><h3>“{p.says}”</h3></summary>
+              <div className="scene">
+                <figure className={p.id === 'brand' ? 'tall' : undefined}><Clip name={p.clip} label={`${p.from} footage`} /><figcaption>Footage from our work with {p.from}</figcaption></figure>
+                <div>
+                  <p>{p.scene}</p>
+                  <h4>The story worth telling</h4>
+                  <p>{p.story}</p>
+                  <h4>Where you use it</h4>
+                  <p>{p.use}</p>
+                  <a className="btn" href={BOOK}>Talk to us about this</a>
+                </div>
+              </div>
+            </details>
+          ))}
+          <p className="other">Stuck on something else? <Link href="/contact">Tell us what it is.</Link> If a story won’t help, we’ll say so.</p>
         </section>
 
         <section className="proof">

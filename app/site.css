@@ -105,6 +105,23 @@
 .stories li{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;padding:clamp(24px,2.6vw,44px) 0;border-top:3px solid var(--ink)}
 .stories h3{font-size:clamp(30px,4.2vw,72px)}
 .stories p{font-size:clamp(19px,1.6vw,25px);max-width:44ch}
+.stories details{border-top:3px solid var(--ink)}
+.stories summary{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:clamp(20px,2.2vw,36px) 0;cursor:pointer;list-style:none}
+.stories summary::-webkit-details-marker{display:none}
+.stories summary h3{text-indent:-.42em;padding-left:.42em}
+.stories summary:after{content:"+";font:800 clamp(32px,4vw,64px)/.8 var(--font-display)}
+.stories [open] summary:after{content:"\2212"}
+.stories summary:hover h3{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:.12em}
+.j .stories :focus-visible{outline-color:var(--ink)}
+.scene{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,3.6vw,64px);padding:8px 0 clamp(40px,5vw,80px)}
+.scene video{height:auto;aspect-ratio:16/9;background:var(--ink)}
+.scene .tall video{aspect-ratio:4/5;max-width:520px}
+.scene figcaption{padding-top:10px;font-size:16px}
+.scene h4{font-weight:700;margin:26px 0 6px}
+.j .scene .btn{display:inline-block;margin-top:32px;background:var(--ink);color:#fff}
+.j .scene .btn:hover{background:#fff;color:var(--ink)}
+.stories .other{max-width:none;border-top:3px solid var(--ink);padding-top:clamp(24px,2.6vw,44px)}
+.stories .other a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .proof{padding:clamp(72px,10vw,160px) var(--pad) 0}
 .proof h2{max-width:13ch}
 .proof>p,.contact>p{max-width:52ch;margin-top:clamp(20px,2.4vw,36px);font-size:clamp(19px,1.7vw,26px)}
@@ -114,7 +131,7 @@
 .work.one{display:grid;grid-template-columns:1fr minmax(0,460px);gap:28px}
 .work.one .tile{flex-grow:1}
 @media (max-width:699px){
- .stories li{grid-template-columns:1fr}
+ .stories li,.scene{grid-template-columns:1fr}
  .ideas ul{grid-template-columns:1fr}
  .lead{height:56.25vw;min-height:300px}
  .work.one{grid-template-columns:1fr}
